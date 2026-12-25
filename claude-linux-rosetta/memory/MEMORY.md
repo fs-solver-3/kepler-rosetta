@@ -1,0 +1,7 @@
+- [Quality over volume](rosetta-quality-over-volume.md) — platform warning: validate every Rosetta task fully before calling it ready
+- [Rosetta workspace conventions](rosetta-workspace-conventions.md) — tier folders, approved domain, author facts, no duplicating past_tasks
+- [Opus mirror for Rosetta](rosetta-opus-mirror.md) — live easiness probe is claude-opus-5-6 low; mirror with that exact model on a prototype first; many task families already ruled out
+- [Other sessions' tasks](rosetta-other-sessions-tasks.md) — never work on task folders owned by another session
+- [No Claude attribution in commits](no-claude-attribution-in-commits.md) — user asked to remove the Claude co-author line; leave it off commits here
+- [GitHub repo](rosetta-github-repo.md) — workspace root is a normal git repo tracking fs-solver-3/kepler-rosetta (private); push with plain git from the root
+- [Live reference verification](rosetta-live-reference-verification.md) — platform runs oracle x3, nop x3, then 4 controls one by one at 1.7x local time; keep the stage near 1.5 h; verifier CPUs at most 4

@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Opus probe C convention task","toolUseId":"toolu_01X9ezLFWtNSD4R38Lh6fDmJ","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-fable-5-2","finished":true}

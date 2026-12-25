@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Opus probe Lean reciprocity","toolUseId":"toolu_01DhDBwDfvcjfpM8FBUmNamM","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-fable-5-2","finished":true}
