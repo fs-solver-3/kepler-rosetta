@@ -1,0 +1,12 @@
+control_published-answer on the held_out seasons (800)
+run time per season, s: median 0.0, max 0.0; runs that did not end normally: 0 []
+quantity             mean_err% rms_err% coverage   half%   failed checks
+live_trees              +0.000    0.000   1.0000   0.000   half_width
+dead_and_stumps         +0.000    0.000   1.0000   0.000   half_width
+mean_dbh_in             +0.000    0.000   1.0000   0.000   half_width
+large_trees             +0.000    0.000   1.0000   0.000   half_width
+poor_condition_pct      +0.000    0.000   1.0000   0.000   half_width
+planetree_live          +0.000    0.000   1.0000   0.000   half_width
+manhattan_live          +0.000    0.000   1.0000   0.000   half_width
+oak_pct                 +0.000    0.000   1.0000   0.000   half_width
+seasons 800, without a valid file 0; reward 0; checks failed 8 of 32

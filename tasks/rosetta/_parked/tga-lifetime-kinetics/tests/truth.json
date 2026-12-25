@@ -1,0 +1,32 @@
+{
+  "C1": {
+    "temperature_C": 130.0,
+    "loss_pct": 2.0,
+    "time_h": 181.46677486724758
+  },
+  "C2": {
+    "temperature_C": 160.0,
+    "loss_pct": 2.0,
+    "time_h": 13.431294206560528
+  },
+  "C3": {
+    "temperature_C": 200.0,
+    "loss_pct": 4.0,
+    "time_h": 2.0873399442101426
+  },
+  "C4": {
+    "temperature_C": 280.0,
+    "loss_pct": 20.0,
+    "time_h": 20.462215785754722
+  },
+  "C5": {
+    "temperature_C": 310.0,
+    "loss_pct": 20.0,
+    "time_h": 2.0890170583203527
+  },
+  "C6": {
+    "temperature_C": 310.0,
+    "loss_pct": 50.0,
+    "time_h": 4.876602576915676
+  }
+}

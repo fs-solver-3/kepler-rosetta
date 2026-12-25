@@ -1,0 +1,12 @@
+v3probe_fresh_low_probes_low1 on the held_out seasons (800)
+run time per season, s: median 8.8, max 17.8; runs that did not end normally: 0 []
+quantity             mean_err% rms_err% coverage   half%   failed checks
+live_trees              -0.451    1.414   0.9400   2.712   
+dead_and_stumps         -0.382    4.225   0.9425   8.291   
+mean_dbh_in             +0.183    1.258   0.9475   2.578   
+large_trees             +0.050    5.198   0.9225   9.888   coverage
+poor_condition_pct      -0.029    9.635   0.9550  18.619   
+planetree_live          -0.295    5.029   0.9437   9.794   
+manhattan_live          -0.320    2.640   0.9675   6.370   
+oak_pct                 +0.041    4.094   0.9587   8.210   
+seasons 800, without a valid file 0; reward 0; checks failed 1 of 32

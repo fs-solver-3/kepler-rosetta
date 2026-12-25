@@ -1,0 +1,12 @@
+street-tree-inventory.zip sha256 8a741144347532a69daa9e185df690346c52755102ece9a2caa4078770725867 (85 files, 3874875 bytes)
+Harbor 0.31.0 trials from the unzipped zip, 2026-12-25 16:25-17:02 UTC, two lanes at once on a 4-core machine:
+v6-nop: reward 0 | 32 failed in 4.86s  | errored/completed/finished: 0 1 2026-12-25T16:26:01.547776
+v6-oracle: reward 1 | 32 passed in 915.75s (0:15:15)  | errored/completed/finished: 0 1 2026-12-25T16:41:55.476215
+v6-second: reward 1 | 32 passed in 899.01s (0:14:59)  | errored/completed/finished: 0 1 2026-12-25T16:41:16.675967
+v6-control-published-answer: reward 0 | 8 failed, 24 passed in 160.34s (0:02:40)  | errored/completed/finished: 0 1 2026-12-25T17:00:45.794751
+v6-control-shortcut: reward 0 | 21 failed, 11 passed in 291.60s (0:04:51)  | errored/completed/finished: 0 1 2026-12-25T17:02:25.637819
+v6-control-near-copy: reward 0 | 14 failed, 18 passed in 891.70s (0:14:51)  | errored/completed/finished: 0 1 2026-12-25T16:57:27.853379
+v6-control-perturbed: reward 0 | 1 failed, 31 passed in 897.23s (0:14:57)  | errored/completed/finished: 0 1 2026-12-25T16:56:55.657713
+
+Worker-count rule against made-up CPU reports:
+cases 21 unexpected 0

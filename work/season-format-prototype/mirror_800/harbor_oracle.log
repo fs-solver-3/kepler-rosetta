@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:29:42 0:00:00
+
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 29m 42s
+Results written to 
+/tmp/claude-1000/-home-desktopuser-Work-kepler-rosetta/0c2691c7-3ae5-4fdc-9c76-b
+f5428e2c96c/scratchpad/harbor_jobs/oracle/result.json
+Inspect results by running `harbor view 
+/tmp/claude-1000/-home-desktopuser-Work-kepler-rosetta/0c2691c7-3ae5-4fdc-9c76-b
+f5428e2c96c/scratchpad/harbor_jobs`
+Share results by running `harbor upload 
+/tmp/claude-1000/-home-desktopuser-Work-kepler-rosetta/0c2691c7-3ae5-4fdc-9c76-b
+f5428e2c96c/scratchpad/harbor_jobs/oracle`
+

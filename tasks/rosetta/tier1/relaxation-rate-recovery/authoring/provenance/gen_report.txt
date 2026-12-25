@@ -1,0 +1,5 @@
+n=6000 total_time=1825.08 mean_gap(emp)=0.3042
+gap min/median/max=0.0010/0.2148/2.3314
+theta=0.734 sigma=1.283 tau=0.512 stat_sd=1.0589
+empirical var(y)=1.4531  var(x)=1.1864  (stat_var+tau^2=1.3835)
+tau^2/var(y) = 0.180  (noise share of observed variance)

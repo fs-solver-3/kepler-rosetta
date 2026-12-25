@@ -1,0 +1,12 @@
+variant_intervals_30_percent_narrower on the calibration seasons (200)
+run time per season, s: median 1.5, max 1.7; runs that did not end normally: 0 []
+quantity             mean_err% rms_err% coverage   half%   failed checks
+live_trees              -0.482    1.615   0.9200   2.794   coverage
+dead_and_stumps         +0.007    4.677   0.8950   7.391   coverage
+mean_dbh_in             +0.190    1.457   0.9400   2.617   
+large_trees             -0.181    6.237   0.9100  10.141   coverage
+poor_condition_pct      -0.340   11.250   0.8550  15.591   coverage
+planetree_live          -0.523    5.893   0.9300   9.287   
+manhattan_live          -0.694    3.273   0.9300   5.934   
+oak_pct                 +0.206    5.008   0.8850   7.531   coverage
+seasons 200, without a valid file 0; reward 0; checks failed 5 of 32

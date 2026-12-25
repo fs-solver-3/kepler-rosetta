@@ -1,0 +1,11 @@
+reps=48  truth theta/sigma/tau = 0.734/1.283/0.512
+
+=== correct state-space MLE ===
+theta  mean=0.7438 sd=0.0760 relbias=+1.3% rel-sd=10.4% max|rel|=40.9%
+sigma  mean=1.2885 sd=0.0541 relbias=+0.4% rel-sd=4.2% max|rel|=16.7%
+tau    mean=0.5083 sd=0.0151 relbias=-0.7% rel-sd=2.9% max|rel|=6.5%
+
+=== naive AR(1) (uniform, noise-blind) ===
+theta  mean=1.3784 min-rel=+58.7% max-rel=+114.5%
+sigma  mean=1.9404 min-rel=+42.8% max-rel=+60.1%
+tau    mean=0.0000 min-rel=-100.0% max-rel=-100.0%

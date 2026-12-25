@@ -1,0 +1,22 @@
+oracle (reference)                       reward 1                                      failed checks: -
+nop (no output)                          reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+control shortcut                         reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+control near-copy                        reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+control perturbed                        reward 0                                      failed checks: test_coverage
+reference, CRLF -> LF line ends          reward 1                                      failed checks: -
+reference, fields quoted                 reward 1                                      failed checks: -
+malformed: wrong header                  reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: one row missing               reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: duplicate row                 reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: extra unknown id              reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: nan value                     reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: inf upper                     reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: lower above value             reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: negative lower                reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+malformed: empty file                    reward 0                                      failed checks: test_coverage, test_interval_score, test_rms_log_error
+lazy: infinite-width intervals           reward 0                                      failed checks: test_interval_score
+reference with a METHODS.md present      reward 1                                      failed checks: -
+key: file missing                        no reward (pytest exit 3)                     failed checks: -
+key: one record removed                  no reward (pytest exit 3)                     failed checks: -
+key: one value blanked                   no reward (pytest exit 3)                     failed checks: -
+report: one result removed               no reward                                     failed checks: -

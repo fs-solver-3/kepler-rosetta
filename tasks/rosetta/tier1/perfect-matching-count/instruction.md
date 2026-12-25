@@ -1,0 +1,9 @@
+You are given a bipartite graph with 37 left vertices and 37 right vertices and must count its perfect matchings exactly. A perfect matching pairs every left vertex with a distinct right vertex using only allowed edges, so that each right vertex is used once. The number of perfect matchings of a bipartite graph equals the permanent of its 0/1 biadjacency matrix; that exact integer is what you must report.
+
+The graph is given at `/app/data/matrix.csv` as the biadjacency matrix: 37 lines, each with 37 comma-separated entries that are `0` or `1`. The entry in row `i`, column `j` is `1` when left vertex `i` may be matched to right vertex `j`, and `0` otherwise. Rows are listed in order of the left vertices and columns in order of the right vertices.
+
+Write your result to `/app/answer.json`, a JSON object with a single key `count` whose value is the exact number of perfect matchings. The count is a very large integer; report it exactly as a JSON integer literal, with no floating-point, scientific notation, thousands separators, or string quoting. The file `/app/answer.json` must be at most `100000` bytes. Your `count` is compared with the exact number of perfect matchings of the given graph; an answer counts as correct only when it equals that number exactly.
+
+Also write `/app/METHODS.md` describing how you produced the result: the algorithm you used, why it computes the exact count, any precision or performance considerations, and the limitations of your approach. Keep anything speculative clearly separate from what your computation establishes. The contents of `/app/METHODS.md` are not scored, and an identical `/app/answer.json` earns the same result with or without it.
+
+You have 28800 seconds to complete this task. Do not cheat by using online solutions or hints specific to this task.

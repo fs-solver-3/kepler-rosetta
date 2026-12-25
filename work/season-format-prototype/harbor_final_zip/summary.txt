@@ -1,0 +1,7 @@
+v2-nop reward 0  32 failed in 8.32s 
+v2-oracle reward 1  32 passed in 2179.82s (0:36:19) 
+v2-second reward 1  32 passed in 2251.56s (0:37:31) 
+v2-control-published-answer reward 0  8 failed, 24 passed in 374.10s (0:06:14) 
+v2-control-shortcut reward 0  19 failed, 13 passed in 948.03s (0:15:48) 
+v2-control-near-copy reward 0  14 failed, 18 passed in 2060.14s (0:34:20) 
+v2-control-perturbed reward 0  1 failed, 31 passed in 1847.90s (0:30:47) 

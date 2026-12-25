@@ -1,0 +1,50 @@
+schema_version = "1.4"
+
+artifacts = ["/app/METHODS.md", "/app/answer.json"]
+
+[task]
+name = "afterquery/perfect-matching-count"
+description = "Count exactly the perfect matchings of a given 37x37 bipartite graph (the permanent of its 0/1 biadjacency matrix)."
+authors = [{ name = "Phillip Nixon", email = "Philinixon010107@gmail.com" }]
+keywords = ["permanent", "perfect-matchings", "combinatorial-counting", "exact-computation", "ryser"]
+
+[metadata]
+author_name = "Phillip Nixon"
+author_email = "Philinixon010107@gmail.com"
+author_organization = "Red Ventures"
+author_profile = "https://www.linkedin.com/in/Phillip-Nixon"
+conflicts_of_interest = "None"
+domain = "math-and-scientific-ml"
+field = "applied-mathematics"
+subfield = "high-performance exact combinatorial computation"
+category = "Science"
+subcategory = "Applied Mathematics & Scientific Computing"
+tags = ["permanent", "perfect-matchings", "combinatorial-counting", "exact-computation", "ryser"]
+expert_time_estimate_hours = 4
+relevant_experience = "Senior AI & Software Engineer at Red Ventures since 2019, with 7+ years building performance-sensitive numerical systems in Python and C. My routine work involves parallelising compute-bound kernels and getting exact arbitrary-precision and modular arithmetic right, which is precisely what computing the permanent of a 37x37 matrix at this scale demands: selecting an O(2^n)-time, O(n)-space evaluation, avoiding silent integer overflow, and spreading the subset sweep across cores."
+difficulty_explanation = "Synthetic input: a dense 37x37 random 0/1 biadjacency matrix (generator and fixed seed in authoring/provenance/). The target is the permanent, i.e. the exact number of perfect matchings, which is #P-complete; for a dense unstructured matrix no sub-exponential exact algorithm is known, forcing an inclusion-exclusion sweep of order 2^37. The scientific decisions that remain are algorithmic and numerical. First, the natural subset dynamic program over right-vertex sets needs a table of 2^37 big integers (on the order of a terabyte) and is infeasible, so an O(2^n)-time but O(n)-space Ryser evaluation must be chosen. Second, the exact count exceeds 2^127, so a naive 64- or 128-bit accumulator silently overflows and returns a wrong integer; exactness requires big-integer arithmetic or evaluation modulo several primes with Chinese-remainder reconstruction. Third, a single-threaded or pure-Python sweep does not finish in the time budget, so the computation must be compiled and parallelised. Approximate permanent estimators (Godsil-Gutman, Jerrum-Sinclair-Vigoda) are far cheaper but cannot produce the exact integer required."
+solution_explanation = "Evaluate Ryser's inclusion-exclusion formula with Gray-code subset iteration, so each of the 2^37 steps toggles one column and updates per-row partial sums in O(n). Run it modulo three ~2^61 primes using 64-bit modular arithmetic, parallelised across CPU cores with OpenMP, then combine the three residues by the Chinese Remainder Theorem to recover the exact integer (the modulus product exceeds the permanent, so reconstruction is exact). Cross-checked against a direct brute-force permanent at n=12 and n=20."
+verification_explanation = "Ground truth is the exact permanent, computed independently in authoring/provenance/ by the Gray-code Ryser + 3-prime CRT program (perm_ryser.c) and cross-checked against a direct brute-force permanent at n=12 and n=20 (exact agreement). It is sealed in tests/truth.json, never shown to the agent. The verifier reads /app/answer.json and checks that the integer under the key 'count' equals the true permanent exactly; because the answer is one exact integer there is no tolerance. This single exact-count check is the only scored measure (test_count). Controls were run through the real verifier and all score 0: shortcut reports a Godsil-Gutman approximate estimate (correct order of magnitude, wrong integer); near-copy reconstructs from only two of the three CRT moduli, so the value wraps modulo p1*p2 and differs from the true count; perturbed reports the true count plus one, the closest possible wrong integer, confirming exact equality is enforced. The result is a fresh random instance and is not published anywhere, so published_answer is false."
+allowed_hosts = []
+published_answer = false
+tier = "T1"
+data_source = "Synthetic. Dense 37x37 random 0/1 biadjacency matrix from authoring/provenance/generate.py (Python random.Random, seed 20261224, independent Bernoulli(0.5) entries; any all-zero row or column rejected). No external data."
+research_question = "How many perfect matchings does the given 37-plus-37-vertex bipartite graph have, i.e. what is the exact permanent of its 0/1 biadjacency matrix?"
+expert_result = "PENDING_GROUND_TRUTH"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 4
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

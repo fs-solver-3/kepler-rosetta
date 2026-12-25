@@ -1,0 +1,45 @@
+== shipped
+  reference                                  coverage 0.899  score 0.0165  rms 0.0041
+  second valid analysis (alt_method)         coverage 0.896  score 0.0165  rms 0.0041
+  extraction deficit ignored                 coverage 0.020  score 0.2216  rms 0.0174
+  no drift (offsets and jumps only)          coverage 0.291  score 0.0946  rms 0.0114
+  no change points (offset + drift per lab)  coverage 0.507  score 0.0583  rms 0.0108
+  no drift, no change points                 coverage 0.734  score 0.0468  rms 0.0104
+  no anchoring on reference values           coverage 0.029  score 0.1998  rms 0.0161
+  per material: median + MAD                 coverage 0.506  score 0.1336  rms 0.0214
+== seed 1
+  reference                                  coverage 0.876  score 0.0153  rms 0.0038
+  second valid analysis (alt_method)         coverage 0.878  score 0.0150  rms 0.0038
+  extraction deficit ignored                 coverage 0.002  score 0.2708  rms 0.0191
+  no drift (offsets and jumps only)          coverage 0.544  score 0.0475  rms 0.0075
+  no change points (offset + drift per lab)  coverage 0.682  score 0.0407  rms 0.0081
+  no drift, no change points                 coverage 0.728  score 0.0402  rms 0.0084
+  no anchoring on reference values           coverage 0.004  score 0.2453  rms 0.0176
+  per material: median + MAD                 coverage 0.465  score 0.1461  rms 0.0203
+== seed 2
+  reference                                  coverage 0.900  score 0.0158  rms 0.0039
+  second valid analysis (alt_method)         coverage 0.903  score 0.0159  rms 0.0040
+  extraction deficit ignored                 coverage 0.034  score 0.1858  rms 0.0155
+  no drift (offsets and jumps only)          coverage 0.646  score 0.0340  rms 0.0066
+  no change points (offset + drift per lab)  coverage 0.379  score 0.1231  rms 0.0163
+  no drift, no change points                 coverage 0.857  score 0.0394  rms 0.0104
+  no anchoring on reference values           coverage 0.016  score 0.2170  rms 0.0168
+  per material: median + MAD                 coverage 0.444  score 0.1897  rms 0.0277
+== seed 3
+  reference                                  coverage 0.908  score 0.0163  rms 0.0041
+  second valid analysis (alt_method)         coverage 0.905  score 0.0165  rms 0.0041
+  extraction deficit ignored                 coverage 0.008  score 0.2472  rms 0.0187
+  no drift (offsets and jumps only)          coverage 0.477  score 0.0641  rms 0.0092
+  no change points (offset + drift per lab)  coverage 0.830  score 0.0307  rms 0.0072
+  no drift, no change points                 coverage 0.512  score 0.0768  rms 0.0123
+  no anchoring on reference values           coverage 0.092  score 0.1335  rms 0.0127
+  per material: median + MAD                 coverage 0.776  score 0.0834  rms 0.0170
+== seed 4
+  reference                                  coverage 0.911  score 0.0173  rms 0.0043
+  second valid analysis (alt_method)         coverage 0.905  score 0.0172  rms 0.0043
+  extraction deficit ignored                 coverage 0.030  score 0.2054  rms 0.0173
+  no drift (offsets and jumps only)          coverage 0.742  score 0.0287  rms 0.0063
+  no change points (offset + drift per lab)  coverage 0.793  score 0.0310  rms 0.0073
+  no drift, no change points                 coverage 0.748  score 0.0412  rms 0.0093
+  no anchoring on reference values           coverage 0.001  score 0.3640  rms 0.0247
+  per material: median + MAD                 coverage 0.463  score 0.1561  rms 0.0233

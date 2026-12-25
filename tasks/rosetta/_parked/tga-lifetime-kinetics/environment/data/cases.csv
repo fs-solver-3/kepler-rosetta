@@ -1,0 +1,7 @@
+case_id,temperature_C,mass_loss_percent_of_dry_mass
+C1,130,2
+C2,160,2
+C3,200,4
+C4,280,20
+C5,310,20
+C6,310,50

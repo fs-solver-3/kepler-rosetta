@@ -1,0 +1,52 @@
+ok  reward=1 expected=1  reference (solution/analyze.py)
+ok  reward=1 expected=1  second analysis (tilting to the 2005 total, rating-rule detection)
+ok  reward=0 expected=0  control shortcut  failed: live_trees_estimate, live_trees_interval, manhattan_live_interval, mean_dbh_in_interval, oak_pct_interval, planetree_live_interval, poor_condition_pct_interval
+ok  reward=0 expected=0  control near-copy  failed: live_trees_estimate, live_trees_interval
+ok  reward=0 expected=0  control perturbed  failed: live_trees_estimate
+ok  reward=0 expected=0  control published-answer  failed: dead_and_stumps_interval, large_trees_interval, live_trees_interval, manhattan_live_interval, mean_dbh_in_interval, oak_pct_interval, planetree_live_interval, poor_condition_pct_interval
+ok  reward=0 expected=0  incomplete: completed block faces scaled up per neighbourhood  failed: large_trees_estimate, large_trees_interval, live_trees_estimate, live_trees_interval, manhattan_live_interval, mean_dbh_in_estimate, mean_dbh_in_interval, planetree_live_estimate, planetree_live_interval
+ok  reward=0 expected=0  incomplete: diameters used as entered  failed: large_trees_estimate, large_trees_interval, mean_dbh_in_estimate, mean_dbh_in_interval
+ok  reward=0 expected=0  incomplete: repeat uploads kept  failed: live_trees_estimate, live_trees_interval
+ok  reward=1 expected=1  incomplete: stage-1 size measure as written (passes on this sample, see README)
+ok  reward=0 expected=0  incomplete: unweighted condition ratings  failed: poor_condition_pct_estimate, poor_condition_pct_interval
+ok  reward=0 expected=0  no result file (nop)  failed: all sixteen
+ok  reward=0 expected=0  empty file  failed: all sixteen
+ok  reward=0 expected=0  header only  failed: all sixteen
+ok  reward=1 expected=1  live_trees estimate exactly on the lower error limit
+ok  reward=0 expected=0  live_trees estimate 0.000001 below the lower error limit  failed: live_trees_estimate
+ok  reward=1 expected=1  live_trees estimate exactly on the upper error limit
+ok  reward=0 expected=0  live_trees estimate 0.000001 above the upper error limit  failed: live_trees_estimate
+ok  reward=1 expected=1  live_trees half-width exactly on the narrow limit
+ok  reward=0 expected=0  live_trees half-width 0.000001 under the narrow limit  failed: live_trees_interval
+ok  reward=1 expected=1  live_trees half-width exactly on the wide limit
+ok  reward=0 expected=0  live_trees half-width 0.000001 over the wide limit  failed: live_trees_interval
+ok  reward=1 expected=1  live_trees interval ending exactly at the census value
+ok  reward=0 expected=0  live_trees interval ending 0.000001 short of the census value  failed: live_trees_interval
+ok  reward=0 expected=0  scientific notation in one number (not plain decimal)  failed: live_trees_estimate, live_trees_interval
+ok  reward=0 expected=0  NaN estimate in one row  failed: oak_pct_estimate, oak_pct_interval
+ok  reward=0 expected=0  inf upper end in one row  failed: oak_pct_estimate, oak_pct_interval
+ok  reward=0 expected=0  one quantity missing  failed: oak_pct_estimate, oak_pct_interval
+ok  reward=0 expected=0  one quantity repeated  failed: live_trees_estimate, live_trees_interval
+ok  reward=0 expected=0  extra unknown row  failed: all sixteen
+ok  reward=1 expected=1  rows in reverse order (valid)
+ok  reward=1 expected=1  quoted fields and CRLF (valid)
+ok  reward=0 expected=0  ci_low above estimate  failed: oak_pct_estimate, oak_pct_interval
+ok  reward=0 expected=0  file of 10,001 bytes  failed: all sixteen
+ok  reward=1 expected=1  file of exactly 10,000 bytes (valid)
+ok  reward=None expected=None  key: one quantity removed  (pytest exit 3)
+ok  reward=None expected=None  key: value not a number  (pytest exit 3)
+ok  reward=None expected=None  key: value in scientific notation  (pytest exit 3)
+ok  reward=None expected=None  key: file emptied  (pytest exit 3)
+ok  reward=0 expected=0  not UTF-8
+ALL AS EXPECTED
+
+Reference on the shipped sample, percent of the census value:
+                    error  half_width  error_limit  half_min  half_max
+live_trees          -1.28        4.69         5.25      2.10     16.80
+dead_and_stumps     -0.96       10.32        12.52      5.01     40.08
+mean_dbh_in         -0.29        3.99         3.60      1.44     11.52
+large_trees         -2.76       15.37        17.55      7.02     56.16
+poor_condition_pct  -5.26       14.11        18.40      7.36     58.88
+planetree_live       2.40       14.59        14.68      5.87     46.96
+manhattan_live       0.36       11.07        13.78      5.51     44.08
+oak_pct              3.65       12.30        12.40      4.96     39.68

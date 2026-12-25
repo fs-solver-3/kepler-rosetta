@@ -1,0 +1,68 @@
+schema_version = "1.4"
+
+artifacts = ["/app/METHODS.md", "/app/assigned_values.csv"]
+
+[task]
+name = "afterquery/interlab-assigned-values"
+description = "Assign true-value estimates and 90% intervals to 1,032 ring-trial measurands from unscreened laboratory reports with drifting, jumping calibrations, repeated batches and reference materials that one measurement method reads differently from the rest."
+authors = [{ name = "Phillip Nixon", email = "Philinixon010107@gmail.com" }]
+keywords = ["interlaboratory-study", "measurement-error-model", "change-point-detection", "interval-calibration", "commutability"]
+
+[metadata]
+author_name = "Phillip Nixon"
+author_email = "Philinixon010107@gmail.com"
+author_organization = "Red Ventures"
+author_profile = "https://www.linkedin.com/in/Phillip-Nixon"
+research_advisor = ""
+referred_by = ""
+conflicts_of_interest = "None"
+domain = "math-and-scientific-ml"
+field = "statistics"
+subfield = "measurement-error and random-effects models for interlaboratory comparisons"
+category = "Science"
+subcategory = "Statistics & Machine Learning"
+tags = ["interlaboratory-study", "proficiency-testing", "random-effects", "change-point", "interval-score", "commutability", "outliers"]
+expert_time_estimate_hours = 14
+relevant_experience = """
+Senior AI and Software Engineer at Red Ventures (Charlotte, NC) since 2019, with over seven years in applied machine learning. I design, deploy and maintain predictive models and analytics engines in Python, and the part of that work this task draws on is statistical: fitting models to noisy records that arrive from many sources with source-specific offsets, detecting when a source's behaviour shifts, screening gross errors before they contaminate a fit, and checking that reported uncertainty matches observed error. The task applies that same hierarchical measurement-error modelling, change-point detection and interval calibration to an interlaboratory comparison; I work with these methods as a modelling practitioner, not as a laboratory metrologist.
+"""
+difficulty_explanation = """
+The inputs are synthetic, produced by the seeded simulator in authoring/provenance/generate.py (ilsim 3.0); no real laboratory data are used and nothing was screened or cleaned before the agent sees it. The data imitate a 30-round proficiency-testing scheme: 14 laboratories using two measurement methods, 36 test materials per round drawn from 839 batches (about a quarter of the materials are repeats of an earlier batch), 10,572 reported means with replicate standard deviations and counts, and reference values for 48 spiked materials in rounds 1 to 6. Statisticians who run such schemes do this analysis when they must certify leftover material and score laboratories, and the certified value has to be the true content, not the consensus. Each effect in the simulator is one that the metrology literature reports in real schemes: unexplained between-laboratory variance beyond stated uncertainty, consensus values that differ from reference values, and processed reference materials that are not commutable with native samples for some methods.
+
+The difficulty is a chain of linked modelling decisions, none of which is announced as a problem in the brief. (1) A laboratory's calibration error is shared by all its results in a round, so per-material meta-analysis fails. (2) Laboratory biases do not average to zero and only the 48 reference materials tie the scale to the truth, in rounds 1 to 6 only. (3) Calibrations jump at unrecorded rounds and also drift between jumps, with a drift common to most laboratories; a common drift is invisible in between-laboratory comparisons and can be identified only by recognising that repeated batches carry the same true value across rounds. (4) The reference materials are spiked while all other materials are naturally incurred, and solvent-extraction laboratories recover the two forms differently. An analysis that calibrates every laboratory on the reference materials and applies that calibration to the incurred materials passes every leave-one-out check on the references and is still biased by about 1.7% everywhere; the effect shows only as an interaction between method and material type, and its attribution to one method needs the physical argument that total dissolution is indifferent to how the analyte is held. (5) Reported standard deviations rest on 1 to 5 degrees of freedom and omit a laboratory-by-material effect. (6) About 2% of results are gross errors, including factor-of-ten slips. (7) The 90% intervals must carry the uncertainty of all estimated calibration terms, which is shared across materials. A mistake at any step shows in coverage, interval score or accuracy.
+"""
+solution_explanation = """
+Work on the log scale with ln(mean) = theta_batch + offset_(lab, segment) + rate_lab x (rounds since the segment began) - kappa x [lab uses solvent extraction and the material is naturally incurred] + error. theta is shared by all test materials of a batch and fixed for reference batches; the error variance is tau^2 plus pooled repeatability. The reference (solution/analyze.py) pools the reported SDs into one repeatability RSD per laboratory, fits all terms by weighted least squares with theta eliminated, sets aside gross errors by their distance from bias-corrected batch medians, and finds stock replacements by a greedy search for the largest two-sample score statistic in each laboratory's residuals, refitting after each accepted split. tau comes from the median squared standardised residual, and interval variance is 1/sum(weights) plus the contribution of the parameter covariance. On the shipped data it finds 16 change points in 10 laboratories, a mean drift of -0.15% per round, an extraction deficit kappa of 2.78% (s.e. 0.14%), tau = 1.0%, and sets aside 214 results. The key insights are that the references calibrate the laboratories but not the incurred materials, that the method-by-material-type interaction measures the missing term and total dissolution fixes its sign, and that repeated batches, not the laboratories, carry the scale through a common drift.
+"""
+verification_explanation = """
+Ground truth is the true mass fraction of each batch drawn by the generator before any laboratory effect is applied (tests/truth.csv); it is not a published value and cannot be read from the inputs. The verifier reads only /app/assigned_values.csv, requires exactly one valid row for each of the 1,032 measurands without a reference value (the required set is fixed by a count and a SHA-256 of the sorted identifiers held in the test file, independently of the answer key), and reports three separately named checks. All three must pass.
+
+Limits and their basis (shipped data plus four fresh draws, authoring/evidence/method_study.log). Coverage: at least 826 of 1,032 intervals (80%); the reference covers 87.6 to 91.1% and a second valid analysis with different variance, rejection and change-point choices (authoring/evidence/alt_method.py) 87.8 to 90.5%. Mean interval score (width plus 20 times the miss distance, log scale): at most 0.023; valid analyses 0.0150 to 0.0173. RMS log error: at most 0.0054; valid analyses 0.0038 to 0.0043. The nearest flawed analysis on any draw is the model without drift on one fresh draw (coverage 74.2%, score 0.0287, RMS 0.0063), which fails all three; on the shipped data the flawed analyses are far away: extraction deficit ignored 2.0% / 0.2216 / 0.0174, no drift 29.1% / 0.0946 / 0.0114, no change points 50.7% / 0.0583 / 0.0108, no anchoring 2.9% / 0.1998 / 0.0161, per-material median 50.6% / 0.1336 / 0.0214. The limits leave about 35% headroom above the valid analyses on score and about 30% on RMS so that a correct model with different tuning, or modestly inflated intervals, still passes. The interval score also rejects arbitrarily wide intervals, which satisfy coverage trivially. No flawed analysis or baseline passed any check on the shipped data; on fresh draws two flawed analyses reach the coverage limit alone (no change points 83.0% on one draw, no drift and no change points 85.7% on another) while failing the other two checks.
+
+The second valid analysis reuses the reference routines with different options, so it measures sensitivity to tuning choices and is not independent code. One blind solver attempt on an earlier, easier version of the task supplied an independent implementation and scored within 8% of the reference on the interval score.
+
+Controls: shortcut (per-material median with MAD interval) fails all three checks; near-copy (the reference with the extraction-method term dropped) fails all three; perturbed (reference outputs multiplied by 1.0040) covers 820 of 1,032, below the 826 limit, while its interval score 0.0223 and RMS 0.0053 stay inside theirs. The methods file is not read by the verifier.
+"""
+allowed_hosts = []
+published_answer = false
+tier = "T1"
+data_source = "Synthetic. Simulator: ilsim 3.0 (authoring/provenance/generate.py, numpy, seed 73519). It draws batch mass fractions, laboratory calibration offsets with unrecorded jumps and drift, a method-dependent recovery deficit on naturally incurred materials, laboratory-by-material effects, gross errors and replicate measurements; no external dataset is used."
+research_question = "Given unscreened ring-trial reports from laboratories whose calibrations jump and drift, reference values for a few early spiked materials, and two measurement methods that may not treat spiked and naturally incurred material alike, what is the true mass fraction of every other material and how uncertain is it?"
+expert_result = "For the 1,032 measurands (true values 0.20 to 499 mg/kg) the reference analysis recovers the true values with RMS log error 0.0041 (0.41%), 90% intervals of median half-width 0.69% that cover 89.9% of the true values, and mean interval score 0.0165; it finds a solvent-extraction recovery deficit of 2.78% on incurred materials, a mean calibration drift of -0.15% per round, 16 calibration changes in 10 of 14 laboratories and a laboratory-by-material standard deviation of 1.0%."
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

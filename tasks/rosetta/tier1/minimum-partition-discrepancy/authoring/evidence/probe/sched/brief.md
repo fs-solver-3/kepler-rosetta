@@ -1,0 +1,7 @@
+Your workspace is the current directory. Write outputs to ./app/assignment.json and ./app/METHODS.md. Use only files inside the current directory; do not access the internet. Python 3 with numpy and scipy is available as python3. Nobody will answer questions. Finish by writing the required files.
+
+A data-center scheduler must place a batch of compute jobs onto two identical worker machines. Each job has an integer processing time (in nanoseconds), listed in ./app/data/loads.csv, a file with a header line value and one processing time per line in file order. A machine's load is the total processing time of the jobs placed on it. The makespan is the larger of the two machine loads; the batch finishes when the slower machine finishes. Assign every job to exactly one of the two machines so that the makespan is as small as possible.
+
+Processing times are exact integers far larger than double precision can hold; use exact integer arithmetic. Write ./app/assignment.json as a JSON object with keys machine (a JSON array of one integer 0 or 1 per input row, in file order, giving the machine each job is placed on) and makespan (a single JSON integer, the larger machine load under your assignment). Also write ./app/METHODS.md describing your method, any optimality argument, assumptions, and limitations.
+
+You have 28800 seconds to complete this task. Do not cheat by using online solutions or hints specific to this task.

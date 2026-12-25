@@ -1,0 +1,12 @@
+reference on the calibration seasons (200)
+run time per season, s: median 1.5, max 1.7; runs that did not end normally: 0 []
+quantity             mean_err% rms_err% coverage   half%   failed checks
+live_trees              -0.482    1.615   0.9700   3.992   
+dead_and_stumps         +0.007    4.677   0.9800  10.570   
+mean_dbh_in             +0.190    1.457   0.9950   3.739   
+large_trees             -0.181    6.237   0.9700  14.517   
+poor_condition_pct      -0.340   11.250   0.9600  22.389   
+planetree_live          -0.523    5.893   0.9650  13.292   
+manhattan_live          -0.694    3.273   0.9800   8.485   
+oak_pct                 +0.206    5.008   0.9650  10.772   
+seasons 200, without a valid file 0; reward 1; checks failed 0 of 32

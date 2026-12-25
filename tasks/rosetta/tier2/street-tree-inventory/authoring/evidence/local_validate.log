@@ -1,0 +1,129 @@
+ok  all thirty-two checks pass for exact estimates with intervals of two error units: True
+ok  live_trees mean error exactly 0.008100 accepted: True
+ok  live_trees mean error one billionth beyond rejected: False
+ok  live_trees mean error exactly -0.008100 accepted: True
+ok  live_trees rms error exactly 0.024300 accepted: True
+ok  live_trees rms error just beyond rejected: False
+ok  live_trees coverage 744 of 800 accepted: True
+ok  live_trees coverage 743 of 800 rejected: False
+ok  live_trees half-width exactly 0.016200 accepted: True
+ok  live_trees half-width just under rejected: False
+ok  live_trees half-width exactly 0.059850 accepted: True
+ok  live_trees half-width just over rejected: False
+ok  dead_and_stumps mean error exactly 0.023400 accepted: True
+ok  dead_and_stumps mean error one billionth beyond rejected: False
+ok  dead_and_stumps mean error exactly -0.023400 accepted: True
+ok  dead_and_stumps rms error exactly 0.070200 accepted: True
+ok  dead_and_stumps rms error just beyond rejected: False
+ok  dead_and_stumps coverage 744 of 800 accepted: True
+ok  dead_and_stumps coverage 743 of 800 rejected: False
+ok  dead_and_stumps half-width exactly 0.046800 accepted: True
+ok  dead_and_stumps half-width just under rejected: False
+ok  dead_and_stumps half-width exactly 0.158550 accepted: True
+ok  dead_and_stumps half-width just over rejected: False
+ok  mean_dbh_in mean error exactly 0.007300 accepted: True
+ok  mean_dbh_in mean error one billionth beyond rejected: False
+ok  mean_dbh_in mean error exactly -0.007300 accepted: True
+ok  mean_dbh_in rms error exactly 0.021900 accepted: True
+ok  mean_dbh_in rms error just beyond rejected: False
+ok  mean_dbh_in coverage 744 of 800 accepted: True
+ok  mean_dbh_in coverage 743 of 800 rejected: False
+ok  mean_dbh_in half-width exactly 0.014600 accepted: True
+ok  mean_dbh_in half-width just under rejected: False
+ok  mean_dbh_in half-width exactly 0.056100 accepted: True
+ok  mean_dbh_in half-width just over rejected: False
+ok  large_trees mean error exactly 0.031200 accepted: True
+ok  large_trees mean error one billionth beyond rejected: False
+ok  large_trees mean error exactly -0.031200 accepted: True
+ok  large_trees rms error exactly 0.093600 accepted: True
+ok  large_trees rms error just beyond rejected: False
+ok  large_trees coverage 744 of 800 accepted: True
+ok  large_trees coverage 743 of 800 rejected: False
+ok  large_trees half-width exactly 0.062400 accepted: True
+ok  large_trees half-width just under rejected: False
+ok  large_trees half-width exactly 0.217800 accepted: True
+ok  large_trees half-width just over rejected: False
+ok  poor_condition_pct mean error exactly 0.056250 accepted: True
+ok  poor_condition_pct mean error one billionth beyond rejected: False
+ok  poor_condition_pct mean error exactly -0.056250 accepted: True
+ok  poor_condition_pct rms error exactly 0.168750 accepted: True
+ok  poor_condition_pct rms error just beyond rejected: False
+ok  poor_condition_pct coverage 744 of 800 accepted: True
+ok  poor_condition_pct coverage 743 of 800 rejected: False
+ok  poor_condition_pct half-width exactly 0.112500 accepted: True
+ok  poor_condition_pct half-width just under rejected: False
+ok  poor_condition_pct half-width exactly 0.335850 accepted: True
+ok  poor_condition_pct half-width just over rejected: False
+ok  planetree_live mean error exactly 0.029450 accepted: True
+ok  planetree_live mean error one billionth beyond rejected: False
+ok  planetree_live mean error exactly -0.029450 accepted: True
+ok  planetree_live rms error exactly 0.088350 accepted: True
+ok  planetree_live rms error just beyond rejected: False
+ok  planetree_live coverage 744 of 800 accepted: True
+ok  planetree_live coverage 743 of 800 rejected: False
+ok  planetree_live half-width exactly 0.058900 accepted: True
+ok  planetree_live half-width just under rejected: False
+ok  planetree_live half-width exactly 0.199350 accepted: True
+ok  planetree_live half-width just over rejected: False
+ok  manhattan_live mean error exactly 0.016350 accepted: True
+ok  manhattan_live mean error one billionth beyond rejected: False
+ok  manhattan_live mean error exactly -0.016350 accepted: True
+ok  manhattan_live rms error exactly 0.049050 accepted: True
+ok  manhattan_live rms error just beyond rejected: False
+ok  manhattan_live coverage 744 of 800 accepted: True
+ok  manhattan_live coverage 743 of 800 rejected: False
+ok  manhattan_live half-width exactly 0.032700 accepted: True
+ok  manhattan_live half-width just under rejected: False
+ok  manhattan_live half-width exactly 0.127350 accepted: True
+ok  manhattan_live half-width just over rejected: False
+ok  oak_pct mean error exactly 0.025050 accepted: True
+ok  oak_pct mean error one billionth beyond rejected: False
+ok  oak_pct mean error exactly -0.025050 accepted: True
+ok  oak_pct rms error exactly 0.075150 accepted: True
+ok  oak_pct rms error just beyond rejected: False
+ok  oak_pct coverage 744 of 800 accepted: True
+ok  oak_pct coverage 743 of 800 rejected: False
+ok  oak_pct half-width exactly 0.050100 accepted: True
+ok  oak_pct half-width just under rejected: False
+ok  oak_pct half-width exactly 0.161550 accepted: True
+ok  oak_pct half-width just over rejected: False
+ok  interval ending exactly on the census value counts as covering: True
+ok  interval ending a thousandth of a tree below it does not: False
+ok  one season without a file: checks failed: ['live_trees_rms_error', 'mean_dbh_in_rms_error']
+ok  no program at all: every check fails: False
+ok  all seasons without a file: every check fails: False
+ok  well-formed file: []
+ok  rows in another order: []
+ok  no trailing newline: []
+ok  quoted fields: []
+ok  wrong header: file
+ok  row for an unknown quantity: file
+ok  missing row: ['mean_dbh_in']
+ok  repeated row: ['live_trees']
+ok  estimate written as NaN: ['live_trees']
+ok  estimate written as infinity: ['live_trees']
+ok  estimate written as exponent notation: ['live_trees']
+ok  estimate written as empty cell: ['live_trees']
+ok  estimate written as 41 characters: ['live_trees']
+ok  40 characters accepted: []
+ok  ci_low above estimate: ['live_trees']
+ok  zero-width interval is a valid row: []
+ok  not UTF-8: file
+ok  exactly 10,000 bytes: []
+ok  10,001 bytes: file
+ok  no file: file
+ok  census key with a quantity removed: verifier data error
+ok  census key with a value removed: verifier data error
+ok  census key with a value not a number: verifier data error
+ok  census key with a quantity repeated: verifier data error
+ok  census key with empty file: verifier data error
+ok  report with all checks passed, pytest status 0: 1
+ok  report with one check failed, pytest status 1: 0
+ok  report with a check missing, pytest status 0: no reward (exit 1)
+ok  report with a check listed twice: no reward (exit 1)
+ok  report with a skipped check: no reward (exit 1)
+ok  report with a check that failed in setup: no reward (exit 1)
+ok  report all passed but pytest status 1: no reward (exit 1)
+ok  report with inconsistent counts: no reward (exit 1)
+
+cases wrong: 0

@@ -1,0 +1,12 @@
+control_near-copy on the held_out seasons (800)
+run time per season, s: median 1.6, max 2.3; runs that did not end normally: 0 []
+quantity             mean_err% rms_err% coverage   half%   failed checks
+live_trees              -6.755    8.345   0.2938   3.194   mean_error rms_error coverage
+dead_and_stumps         -6.275    8.713   0.6813   9.338   mean_error rms_error coverage
+mean_dbh_in             +0.514    1.368   0.9912   3.539   
+large_trees             -5.612    8.338   0.8650  13.075   mean_error coverage
+poor_condition_pct      +0.296   10.601   0.9738  22.543   
+planetree_live          -6.753    9.466   0.7425  11.392   mean_error rms_error coverage
+manhattan_live          -6.363    8.229   0.5900   7.414   mean_error rms_error coverage
+oak_pct                 -0.523    4.317   0.9750   9.834   
+seasons 800, without a valid file 0; reward 0; checks failed 14 of 32

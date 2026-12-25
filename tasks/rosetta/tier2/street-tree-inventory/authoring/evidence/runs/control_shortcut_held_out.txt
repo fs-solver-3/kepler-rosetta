@@ -1,0 +1,12 @@
+control_shortcut on the held_out seasons (800)
+run time per season, s: median 0.4, max 0.8; runs that did not end normally: 0 []
+quantity             mean_err% rms_err% coverage   half%   failed checks
+live_trees              -6.166   10.453   0.4062   5.742   mean_error rms_error coverage
+dead_and_stumps         -2.838    9.445   0.7225  11.059   mean_error rms_error coverage
+mean_dbh_in             +2.604    5.562   0.8037   6.288   mean_error rms_error coverage half_width
+large_trees             +5.013   18.455   0.7200  18.697   mean_error rms_error coverage
+poor_condition_pct      -7.370   12.638   0.7725  16.309   mean_error coverage
+planetree_live         -10.790   14.639   0.4913  10.918   mean_error rms_error coverage
+manhattan_live          -5.040   10.373   0.7350  12.344   mean_error rms_error coverage
+oak_pct                 +0.134    3.634   0.9838   9.227   
+seasons 800, without a valid file 0; reward 0; checks failed 21 of 32
