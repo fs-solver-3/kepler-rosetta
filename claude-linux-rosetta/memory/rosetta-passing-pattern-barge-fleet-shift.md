@@ -1,0 +1,31 @@
+---
+name: rosetta-passing-pattern-barge-fleet-shift
+description: First Rosetta bundle seen to pass every automated live stage including the easiness and difficulty probes (tier1 barge-fleet-shift); what its design does differently from the families that failed
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 8d457807-37a4-4165-a7c9-3be14aec1c49
+  modified: 2026-12-26T12:53:16.305Z
+---
+
+`tasks/rosetta/tier1/barge-fleet-shift` (zip beside it, sha256 59288f9b..., 53 files) passed all nine automated live stages on 2026-12-25: structural, AI check, similarity, reference verification, quality review (`alibaba/kimi-k3.1-pro`, 37 rubric items pass, 3 n/a, none failed), anti-cheat probe, easiness probe, difficulty probe, run audit. Status when the user gave it to me on 2026-12-26: "Needs Review" (human reviewer pending). The user asked me to extract and research it. It was not built in this workspace; its task.toml carries other author facts than [[rosetta-workspace-conventions]] (another email spelling, "Independent Researcher", an actuarial bio), and I had not learned which set is current when I wrote this.
+
+What it is (facts from the bundle, reproduced locally: records regenerate byte for byte, reference rates recompute, Harbor oracle 1 / nop 0):
+- Synthetic log of six dredging sites, each seen at ONE fleet size; 18 cases ask the long-run loads per week at OTHER fleet sizes. Truth by simulating the hidden law (SE 0.02%). 18 pytest checks, all must pass, relative error at most 7.8% (hidden; the instruction names only the measure).
+- Two undisclosed state-dependent mechanisms: trip time grows with a running average of the barge's own past waits; deferrable upkeep is done in idle gaps and falls into the pauses once gaps vanish. Each decides different cases.
+- The textbook closed-queue model calibrated on the log reproduces today's output within 0.2% and is wrong by up to 25% on the cases. Reference errs at most 3.9%, an independent second method 5.1%, 31 wrong methods at least 14.7%.
+- Limit fixed beforehand as the geometric middle between worst correct and best wrong method on earlier noise seeds; reference and second method then passed 10 of 10 fresh seeds. Inconvenient facts (failed first design, a post-hoc ruling, sites selected from 100 screened parameter sets) are disclosed in README and task.toml.
+- Verifier is a static JSON comparison; the live reference-verification stage took about 5 minutes (compare [[rosetta-live-reference-verification]]).
+
+**Why:** [[rosetta-opus-mirror]] records a dozen families that `claude-opus-5-6` low solved; this is the first counter-example with a live result.
+
+Local mirror, 2026-12-26, at the user's request ("run it"): three `claude-opus-5-6` low attempts on the unchanged brief, 194 to 339 s and $1.12 to $1.34 each, no refusals, none touched files outside its folder. Result 0 of 3 solved, the same verdict as the live easiness probe. Measured detail that corrects my first reading:
+- All three FOUND the trip mechanism within minutes: a running average of the barge's own waits with weight 0.065 to 0.066 per trip (true 1/15), slope 0.59 to 0.65, pooled over sites, checked for linearity. On the 15 cases of sites A, C, D, E, F every attempt was within 3.5%, as good as the reference.
+- All three failed ONLY the three site-B cases (+17% to +21%). Each saw that B's pause is shorter after the dredger has been idle (about 9.4 against 11.9 minutes) and modelled it as two levels, taking 11.9 as the pause of a dredger that never waits (capacity 211 per week; truth 174, pause about 22). None looked at the build-up over consecutive loads (9.7, 11.3, 12.8, 13.7 in the log) or posited work that accumulates.
+High-effort mirror the same day (user: "run the high effort mirror"): three `claude-opus-5-6` high attempts, 318 to 599 s, $1.51 to $2.68 each, no refusals, none left its folder. Result 1 of 3 solved (bar: at most 6 of 8).
+- Two failed exactly like the low attempts (B only, +17% to +21%). Both wrote in their speculation section that the idle dredger may do changeover work early, and neither tested it.
+- The third solved it in 10 minutes with worst error 2.9%, better than the reference's 3.9%. From the data alone it wrote down the generator's law: each load adds h minutes to a backlog, idle time removes it minute for minute, a fraction of what is left (fitted 0.16; generator 0.10 to 0.20) is done in each gap; never-idle pause at B 20.4 minutes. It also fitted the backlog at the crowded sites, which the reference says cannot be separated there.
+So the saturation level IS identifiable without knowing the generator, which answers the fairness worry, and the task sits in the band the platform wants: low 0 of 3, high 1 of 3.
+Scripts for this task: scratchpad `mq_tools/{run_one.sh,grade.sh,errors.py,summarize.py}` (session scratch, may be gone); `work/mirror/` holds the older street-tree versions.
+
+**How to apply (my interpretation):** a hidden dependence that a regression on observable history can identify is NOT a difficulty source, even with a long memory and no hint in the brief; low effort finds it as fast as any defect in [[rosetta-opus-mirror]]. The only thing that stopped five of six attempts here is a level the log never reaches: the data show just the start of a build-up, and the answer needs a stock-and-flow (conservation) model. The attempts that failed had seen the signature and stopped at a two-level description; the one that passed asked what process would produce it. So the gate is a step from describing a dependence to modelling its cause, and it is passable (1 of 3 at high effort in 10 minutes), not a wall. The whole live pass rests on one site and three of eighteen cases, which is thin: a plain saturating curve passes on the shipped records and on 2 of 8 other seeds. For a new task, the transferable shape is an asked regime outside the observed one where the first-order signature of the mechanism is visible but its saturation level is not, graded against synthetic truth with a wide pre-registered tolerance; put that gate on more than one unit, and mirror before building. Open risks at human review for this bundle: invented behavioural laws with no measured source, author bio outside the field, only one site testing the second mechanism.

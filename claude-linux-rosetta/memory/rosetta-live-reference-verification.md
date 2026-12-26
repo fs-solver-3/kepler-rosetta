@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 0c2691c7-3ae5-4fdc-9c76-bf5428e2c96c
-  modified: 2026-12-25T17:03:08.092Z
+  modified: 2026-12-26T12:46:13.691Z
 ---
 
 Observed on the live run of `street-tree-inventory` v2 on 2026-12-25 (task page, `runner-status.json` and console logs the user pasted).
@@ -15,7 +15,7 @@ Observed on the live run of `street-tree-inventory` v2 on 2026-12-25 (task page,
 - That run needed about 3h 15m for the stage and ended "canceled: Some reference attempts could not be graded" at 2h 52m with `cancel_requested: true` and no budget, stall or verdict stop. Every finished trial was as required. The user said on 2026-12-25 that they did not cancel it. The cause is not known.
 - Harbor's Docker environment refuses a task whose declared `cpus` exceed the host's cores (this machine has 4), so a `[verifier.environment] cpus` above 4 cannot be run here as shipped.
 
-State on 2026-12-25 17:05 UTC: the replacement zip for `street-tree-inventory` is `tasks/rosetta/tier2/street-tree-inventory.zip`, sha256 8a741144347532a6..., copy in `work/season-format-prototype/final_zip_8a741144/`. Its verifier runs two seasons at a time on 4 declared CPUs (oracle 13 to 15 min here, against 31 min in the cancelled upload); expected platform stage about 1.5 h. All seven Harbor trials passed as intended from the unzipped zip. Handed to the user for upload; outcome not known when this was written.
+State on 2026-12-25 17:05 UTC: the replacement zip for `street-tree-inventory` is `tasks/rosetta/tier2/street-tree-inventory.zip`, sha256 8a741144347532a6..., copy in `work/season-format-prototype/final_zip_8a741144/`. Its verifier runs two seasons at a time on 4 declared CPUs (oracle 13 to 15 min here, against 31 min in the cancelled upload); expected platform stage about 1.5 h. All seven Harbor trials passed as intended from the unzipped zip. The user uploaded this zip on 2026-12-26 (hash verified on their PC first); outcome of the live stages not known when this was written.
 
 **Why:** the stage time is (oracle job + nop + four controls) x 1.7, so a verifier that takes half an hour locally makes the stage take over three hours, and the one run of that length did not survive.
 

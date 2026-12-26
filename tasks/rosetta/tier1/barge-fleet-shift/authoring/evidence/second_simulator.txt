@@ -1,0 +1,19 @@
+case_01 A  4  second simulator  136.239 (standard error 0.017%)  key  136.246  difference -0.005%
+case_02 A  5  second simulator  165.734 (standard error 0.022%)  key  165.742  difference -0.005%
+case_03 A  6  second simulator  191.364 (standard error 0.020%)  key  191.391  difference -0.014%
+case_04 B  7  second simulator  174.186 (standard error 0.021%)  key  174.172  difference +0.008%
+case_05 B  8  second simulator  174.190 (standard error 0.017%)  key  174.132  difference +0.034%
+case_06 B  9  second simulator  174.123 (standard error 0.019%)  key  174.124  difference -0.001%
+case_07 C  2  second simulator   71.391 (standard error 0.015%)  key   71.393  difference -0.003%
+case_08 C  3  second simulator  104.575 (standard error 0.018%)  key  104.586  difference -0.010%
+case_09 C  4  second simulator  134.330 (standard error 0.021%)  key  134.325  difference +0.004%
+case_10 D  2  second simulator   66.830 (standard error 0.013%)  key   66.845  difference -0.022%
+case_11 D  3  second simulator   98.613 (standard error 0.015%)  key   98.605  difference +0.008%
+case_12 D  4  second simulator  128.638 (standard error 0.017%)  key  128.634  difference +0.003%
+case_13 E  7  second simulator  152.552 (standard error 0.027%)  key  152.686  difference -0.088%
+case_14 E  8  second simulator  157.134 (standard error 0.029%)  key  157.111  difference +0.015%
+case_15 E  9  second simulator  158.111 (standard error 0.026%)  key  158.028  difference +0.053%
+case_16 F  9  second simulator  207.127 (standard error 0.028%)  key  207.218  difference -0.044%
+case_17 F 10  second simulator  217.465 (standard error 0.031%)  key  217.377  difference +0.041%
+case_18 F 11  second simulator  221.574 (standard error 0.036%)  key  221.657  difference -0.037%
+largest difference 0.088%

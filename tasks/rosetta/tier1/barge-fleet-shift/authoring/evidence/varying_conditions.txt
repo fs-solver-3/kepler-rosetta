@@ -1,0 +1,19 @@
+case_01 A  4  varying  136.315 (standard error 0.01%)  key  136.246  difference +0.05%
+case_02 A  5  varying  165.683 (standard error 0.02%)  key  165.742  difference -0.04%
+case_03 A  6  varying  190.606 (standard error 0.02%)  key  191.391  difference -0.41%
+case_04 B  7  varying  174.980 (standard error 0.03%)  key  174.172  difference +0.46%
+case_05 B  8  varying  175.053 (standard error 0.03%)  key  174.132  difference +0.53%
+case_06 B  9  varying  175.101 (standard error 0.03%)  key  174.124  difference +0.56%
+case_07 C  2  varying   71.465 (standard error 0.01%)  key   71.393  difference +0.10%
+case_08 C  3  varying  104.659 (standard error 0.01%)  key  104.586  difference +0.07%
+case_09 C  4  varying  134.214 (standard error 0.02%)  key  134.325  difference -0.08%
+case_10 D  2  varying   66.886 (standard error 0.01%)  key   66.845  difference +0.06%
+case_11 D  3  varying   98.685 (standard error 0.01%)  key   98.605  difference +0.08%
+case_12 D  4  varying  128.705 (standard error 0.01%)  key  128.634  difference +0.06%
+case_13 E  7  varying  151.910 (standard error 0.03%)  key  152.686  difference -0.51%
+case_14 E  8  varying  157.127 (standard error 0.03%)  key  157.111  difference +0.01%
+case_15 E  9  varying  158.823 (standard error 0.04%)  key  158.028  difference +0.50%
+case_16 F  9  varying  206.000 (standard error 0.03%)  key  207.218  difference -0.59%
+case_17 F 10  varying  216.064 (standard error 0.03%)  key  217.377  difference -0.60%
+case_18 F 11  varying  221.258 (standard error 0.03%)  key  221.657  difference -0.18%
+largest difference 0.60%

@@ -20,7 +20,12 @@ Each departure is a documented kind of fieldwork failure (sources in `authoring/
 
 `tests/test_outputs.py` draws each of the 800 held-out seasons from the sealed population (`tests/seasons.py`, seeds 20160001 to 20160800), checks it against its recorded digest, and runs a copy of `/app/estimate.py` on it in a sandbox (fresh unprivileged user and working directory per run, 30 second limit, sealed files and reward out of reach, leftover processes ended). One season runs at a time for every two CPUs the verifier has, at most four at a time; on the four CPUs that `task.toml` gives the verifier that is two. The results are put together in season order, so the verdict does not depend on that number. `tests/grading.py` holds the parsing, the four measures and the limits; `tests/write_reward.py` writes the reward from the test report. Reward 1 needs all 32 checks, four per quantity.
 
-With u the reference's root mean square relative error on 200 calibration seasons and h its mean relative half-width there:
+What counts against the program and what is a fault of the verifier turns on one recorded event, the start of the program. A trusted driver in the sandbox reads back the program and the three season files and compares their SHA-256 digests with the verifier's. The interpreter that runs the program tells the driver when it has opened the program file and again when it is about to execute the first statement, and waits until the driver has recorded that as `RUN`.
+
+- Before `RUN` nothing of the program has run, so a failure is a verifier fault and no reward is written: bad sealed data, a sandbox or a driver that does not start, a copied file that does not read back as it was copied, an interpreter that cannot be started, that cannot open the program file or that ends before the first statement of a program that compiles, a run stopped for time. The exception is a file that is not runnable Python source (it does not compile, compiling it uses up the 30 seconds, or the interpreter would take it for bytecode or an archive), which gives a season without a valid file.
+- After `RUN` the season is the program's: a non-zero exit status, an overrun, a missing or malformed result file, a driver that was stopped or killed while the program ran. The exception is an input/output error that the driver itself meets, reading the result file or reading the copied files again after a run that gave no result, which is a verifier fault.
+
+With u the reference's root mean square relative error on 200 calibration seasons and h its mean relative half-width there, each rounded to a hundredth of a percent (`authoring/evidence/runs/reference_calibration.txt` gives them to a thousandth):
 
 | check | passes when | why |
 | --- | --- | --- |
@@ -48,27 +53,27 @@ Reference on the held-out seasons (800 seasons, 32 of 32 checks met):
 
 | quantity | mean error, % | root mean square error, % | coverage, % | mean half-width, % |
 | --- | --- | --- | --- | --- |
-| `live_trees` | -0.52 | 1.72 | 96.9 | 3.86 |
-| `dead_and_stumps` | -0.18 | 4.97 | 96.4 | 10.67 |
-| `mean_dbh_in` | -0.07 | 1.31 | 99.4 | 3.67 |
-| `large_trees` | -0.73 | 5.49 | 98.5 | 14.26 |
-| `poor_condition_pct` | +0.19 | 11.27 | 97.1 | 23.16 |
-| `planetree_live` | -0.70 | 5.52 | 97.9 | 12.85 |
-| `manhattan_live` | -0.37 | 3.45 | 98.2 | 8.65 |
-| `oak_pct` | -0.02 | 4.59 | 97.9 | 10.68 |
+| `live_trees` | -0.522 | 1.721 | 96.88 | 3.859 |
+| `dead_and_stumps` | -0.183 | 4.969 | 96.37 | 10.671 |
+| `mean_dbh_in` | -0.074 | 1.311 | 99.38 | 3.666 |
+| `large_trees` | -0.728 | 5.489 | 98.50 | 14.262 |
+| `poor_condition_pct` | +0.193 | 11.273 | 97.12 | 23.159 |
+| `planetree_live` | -0.705 | 5.519 | 97.88 | 12.845 |
+| `manhattan_live` | -0.369 | 3.449 | 98.25 | 8.646 |
+| `oak_pct` | -0.017 | 4.588 | 97.88 | 10.675 |
 
 Second analysis on the held-out seasons (800 seasons, 32 of 32 checks met):
 
 | quantity | mean error, % | root mean square error, % | coverage, % | mean half-width, % |
 | --- | --- | --- | --- | --- |
-| `live_trees` | -0.11 | 1.47 | 97.5 | 3.44 |
-| `dead_and_stumps` | -0.01 | 4.68 | 95.6 | 9.84 |
-| `mean_dbh_in` | +0.04 | 1.27 | 99.2 | 3.37 |
-| `large_trees` | -0.24 | 5.37 | 98.1 | 13.34 |
-| `poor_condition_pct` | +0.15 | 10.56 | 95.9 | 20.73 |
-| `planetree_live` | +0.00 | 5.28 | 97.9 | 12.07 |
-| `manhattan_live` | +0.03 | 3.25 | 98.8 | 8.07 |
-| `oak_pct` | -0.15 | 4.33 | 97.2 | 9.78 |
+| `live_trees` | -0.106 | 1.466 | 97.50 | 3.440 |
+| `dead_and_stumps` | -0.006 | 4.684 | 95.63 | 9.836 |
+| `mean_dbh_in` | +0.035 | 1.274 | 99.25 | 3.366 |
+| `large_trees` | -0.240 | 5.370 | 98.12 | 13.337 |
+| `poor_condition_pct` | +0.150 | 10.556 | 95.87 | 20.731 |
+| `planetree_live` | +0.001 | 5.278 | 97.88 | 12.066 |
+| `manhattan_live` | +0.028 | 3.252 | 98.75 | 8.071 |
+| `oak_pct` | -0.149 | 4.326 | 97.25 | 9.776 |
 
 Harbor 0.31.0 runs on the shipped bundle (each control swapped in as `solution/`), the verifier running two seasons at a time on its four CPUs:
 
@@ -112,9 +117,16 @@ Known weak spots, stated plainly:
 - A jackknife that reuses the final weights gives wider intervals, not narrower ones, and fails only the half-width check of `manhattan_live`.
 - Every flawed analysis passes the checks its flaw does not touch (the near-copy passes 18 of 32, diameters as entered 25 of 32).
 - The published-answer control passes all error and coverage checks because the census counts are the ground truth, and is rejected by the half-width checks. A program that printed those counts with intervals of plausible width would meet every limit. The counts for this population are not published as numbers: they have to be computed from the full census records, which are not in the agent's environment, and the agent has no internet access (`allowed_hosts` is empty). Constants taken from the one season supplied do not pass: an estimate from a single season is off by more than half a sampling error on some quantity.
-- Grading runs the program 800 times. With the reference this took 13 minutes under Harbor, two seasons at a time, on the author's four-core machine, and 7 minutes there when four at a time were forced. A program that needs the full 30 seconds every time takes about 200 minutes with two seasons at a time and under seven hours with one, inside the eight-hour verifier limit.
+- After the program has started, a failure inside its own process counts against it whatever caused it. The verifier does not see inside that process, so a fault there that leaves no trace on the copied files (for example a read error that does not repeat when the driver reads them again) gives a season without a valid file.
+- Grading runs the program 800 times. With the reference this took 17 minutes under Harbor, two seasons at a time, on the author's four-core machine while a second trial was graded beside it. A program that needs the full 30 seconds every time takes about 200 minutes with two seasons at a time and under seven hours with one, inside the eight-hour verifier limit.
 
-`authoring/evidence/local_validate.py` runs 127 constructed cases through the grading code: every limit exactly on its boundary (accepted) and one billionth beyond it (rejected) for every quantity, an interval that ends exactly on the census value, malformed result files (NaN, infinity, exponent notation, missing, repeated or unknown rows, wrong header, wrong encoding, 10,000 and 10,001 bytes, 40 and 41 characters), seasons without a result, damaged census keys and damaged test reports, which must leave no reward. All behave as intended (`local_validate.log`). `authoring/evidence/sandbox_cases.sh` runs the verifier in Docker on programs that end with status 1 after writing a correct file, overrun the time limit, leave a background process, write a symbolic link, look for the sealed files or exceed the size limit (reward 0 each), on damaged sealed data and on a verifier that cannot start the interpreter for the program (no reward, verifier exit 3). It also runs the reference with one, two and four seasons at a time, which must give the same result each time; see `sandbox_cases.log`.
+`authoring/evidence/local_validate.py` runs 127 constructed cases through the grading code: every limit exactly on its boundary (accepted) and one billionth beyond it (rejected) for every quantity, an interval that ends exactly on the census value, malformed result files (NaN, infinity, exponent notation, missing, repeated or unknown rows, wrong header, wrong encoding, 10,000 and 10,001 bytes, 40 and 41 characters), seasons without a result, damaged census keys and damaged test reports, which must leave no reward. All behave as intended (`local_validate.log`). `authoring/evidence/sandbox_cases.sh` runs 34 cases in the verifier image, each on the first 12 held-out seasons (`sandbox_cases.log`):
+
+- Programs, reward 0 each: one that ends with status 1 and one that ends with status 2 after writing a well-formed file, one that overruns the time limit, one that is not valid Python, the reference compiled to bytecode and packed as an archive, one that leaves a background process, one that writes a symbolic link, one that takes every permission off its result file, one that removes or replaces the files it was given, one that kills the driver and one that suspends it, one that looks for the sealed files, one that is a byte over the size limit, a symbolic link to the reference in place of the program, and no program.
+- The reference with one, two and four seasons at a time and the reference padded to exactly 200,000 bytes, which must all give the same result as the first case. On 12 seasons the measures are noisy and the reference fails 4 of the 32 checks; the log shows 4 failed and 28 passed for each of these runs.
+- Damaged sealed data, five cases, no reward each (verifier exit 3).
+- Faults of the verifier, eight cases, no reward each (verifier exit 3). Each is brought about by changing one line of a copy of the verifier, shown in the script: an interpreter that cannot be started, one that cannot open the program file and one that ends after opening it, a start that is not reported, a driver that does not start, a copied season file that differs, and an input/output error when the driver reads the result file or reads the copied files again.
+- One case of the opposite kind, brought about in the same way: with the interpreter held after it has opened the program file, the season counts as without a valid file (reward 0), as for a program that cannot be compiled in time.
 
 ## Provenance
 

@@ -1,0 +1,32 @@
+seed 11  line in smoothed gap time                        fails  worst 0.223  outside  3 of 18  at sites B
+seed 11  curve in smoothed gap time                       fails  worst 0.142  outside  3 of 18  at sites B
+seed 11  line in smoothed share of gap time               fails  worst 0.188  outside  3 of 18  at sites B
+seed 11  saturating curve in loads since the last gap     fails  worst 0.500  outside  6 of 18  at sites BF
+seed 12  line in smoothed gap time                        fails  worst 0.224  outside  3 of 18  at sites B
+seed 12  curve in smoothed gap time                       fails  worst 0.151  outside  3 of 18  at sites B
+seed 12  line in smoothed share of gap time               fails  worst 0.190  outside  3 of 18  at sites B
+seed 12  saturating curve in loads since the last gap     within the limit  worst 0.034  outside  0 of 18  at sites -
+seed 13  line in smoothed gap time                        fails  worst 0.202  outside  3 of 18  at sites B
+seed 13  curve in smoothed gap time                       fails  worst 0.105  outside  3 of 18  at sites B
+seed 13  line in smoothed share of gap time               fails  worst 0.181  outside  3 of 18  at sites B
+seed 13  saturating curve in loads since the last gap     fails  worst 0.129  outside  3 of 18  at sites B
+seed 14  line in smoothed gap time                        fails  worst 0.218  outside  3 of 18  at sites B
+seed 14  curve in smoothed gap time                       fails  worst 0.158  outside  3 of 18  at sites B
+seed 14  line in smoothed share of gap time               fails  worst 0.184  outside  3 of 18  at sites B
+seed 14  saturating curve in loads since the last gap     fails  worst 0.307  outside  5 of 18  at sites EF
+seed 15  line in smoothed gap time                        fails  worst 0.220  outside  3 of 18  at sites B
+seed 15  curve in smoothed gap time                       fails  worst 0.143  outside  3 of 18  at sites B
+seed 15  line in smoothed share of gap time               fails  worst 0.186  outside  3 of 18  at sites B
+seed 15  saturating curve in loads since the last gap     within the limit  worst 0.026  outside  0 of 18  at sites -
+seed 16  line in smoothed gap time                        fails  worst 0.219  outside  3 of 18  at sites B
+seed 16  curve in smoothed gap time                       fails  worst 0.152  outside  4 of 18  at sites BF
+seed 16  line in smoothed share of gap time               fails  worst 0.185  outside  3 of 18  at sites B
+seed 16  saturating curve in loads since the last gap     fails  worst 0.210  outside  8 of 18  at sites BEF
+seed 17  line in smoothed gap time                        fails  worst 0.216  outside  3 of 18  at sites B
+seed 17  curve in smoothed gap time                       fails  worst 0.499  outside  6 of 18  at sites BE
+seed 17  line in smoothed share of gap time               fails  worst 0.182  outside  6 of 18  at sites BE
+seed 17  saturating curve in loads since the last gap     fails  worst 0.499  outside  7 of 18  at sites BEF
+seed 18  line in smoothed gap time                        fails  worst 0.214  outside  3 of 18  at sites B
+seed 18  curve in smoothed gap time                       fails  worst 0.500  outside  6 of 18  at sites BE
+seed 18  line in smoothed share of gap time               fails  worst 0.180  outside  5 of 18  at sites BE
+seed 18  saturating curve in loads since the last gap     fails  worst 0.277  outside  9 of 18  at sites BEF

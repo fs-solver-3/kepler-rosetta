@@ -1,0 +1,43 @@
+ok  reference rates: 0 of 18 checks fail
+ok  all at the upper limit, just inside: 0 of 18 checks fail
+ok  all at the lower limit, just inside: 0 of 18 checks fail
+ok  all just above the upper limit: 18 of 18 checks fail
+ok  all just below the lower limit: 18 of 18 checks fail
+ok  one just above the upper limit: 1 of 18 checks fail
+ok  one just below the lower limit: 1 of 18 checks fail
+ok  an extra entry with a long integer: 0 of 18 checks fail
+ok  nothing submitted: 18 of 18 checks fail
+ok  empty file: 18 of 18 checks fail
+ok  not JSON: 18 of 18 checks fail
+ok  binary: 18 of 18 checks fail
+ok  a folder: 18 of 18 checks fail
+ok  a list: 18 of 18 checks fail
+ok  nested under a name: 18 of 18 checks fail
+ok  deep nesting: 18 of 18 checks fail
+ok  larger than the stated size: 18 of 18 checks fail
+ok  one case missing: 1 of 18 checks fail
+ok  one case given twice: 1 of 18 checks fail
+ok  a string: 1 of 18 checks fail
+ok  true: 1 of 18 checks fail
+ok  null: 1 of 18 checks fail
+ok  NaN: 1 of 18 checks fail
+ok  infinity: 1 of 18 checks fail
+ok  zero: 1 of 18 checks fail
+ok  negative: 1 of 18 checks fail
+ok  integer of 6,000 digits: 1 of 18 checks fail
+ok  integer of 400 digits: 1 of 18 checks fail
+ok  verifier file damaged, rates emptied: exit code 2
+ok  verifier file damaged, rates not JSON: exit code 2
+ok  verifier file damaged, one rate missing: exit code 2
+ok  verifier file damaged, one rate null: exit code 2
+ok  verifier file damaged, limit emptied: exit code 2
+ok  verifier file damaged, rates deleted: exit code 2
+one constant for all cases is inside the limit on at most 7 of 18 cases (at 160.587 loads per week)
+ok  reward from the report, all pass: 1
+ok  reward from the report, one fails: 0
+ok  reward from the report, all fail: 0
+ok  reward from the report, one result missing: none written
+ok  reward from the report, one skipped: none written
+ok  reward from the report, a fault outside a check: none written
+ok  reward from the report, exit code and report disagree: none written
+41 situations, 0 unexpected

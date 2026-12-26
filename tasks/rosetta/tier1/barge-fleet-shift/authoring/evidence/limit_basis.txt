@@ -1,0 +1,20 @@
+Basis of the limit: records of the six sites with noise seeds 11 to 18, run once before the shipped records were drawn.
+The programs were earlier versions of solution/solve.py, independent.py and alternatives.py with the same estimators. They are not included.
+Largest absolute relative error of the eighteen cases.
+
+noise seed  reference method  second method  smallest wrong method
+        11             0.035          0.035  0.137  (fastest tenth where crowded, else usual x 0.90)
+        12             0.040          0.041  0.136  (fastest tenth where crowded, else usual x 0.90)
+        13             0.045          0.046  0.144  (fastest tenth where crowded, else usual x 0.90)
+        14             0.033          0.033  0.138  (fastest tenth where crowded, else usual x 0.90)
+        15             0.029          0.036  0.150  (fastest tenth where crowded, else usual x 0.83)
+        16             0.038          0.038  0.132  (fastest tenth where crowded, else usual x 0.90)
+        17             0.034          0.036  0.151  (fastest tenth where crowded, else usual x 0.83)
+        18             0.033          0.032  0.146  (fastest tenth where crowded, else usual x 0.90)
+
+largest correct 0.046, smallest wrong 0.132, geometric middle 0.0779, limit 0.078
+
+The same programs on records without the two dependences (noise seeds 21 to 23), where the usual model should be right:
+        21             0.012          0.012  usual model 0.011
+        22             0.007          0.008  usual model 0.006
+        23             0.008          0.009  usual model 0.009

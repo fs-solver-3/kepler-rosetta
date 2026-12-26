@@ -2,53 +2,53 @@ Reference on the held-out seasons (800 seasons, 32 of 32 checks met):
 
 | quantity | mean error, % | root mean square error, % | coverage, % | mean half-width, % |
 | --- | --- | --- | --- | --- |
-| `live_trees` | -0.52 | 1.72 | 96.9 | 3.86 |
-| `dead_and_stumps` | -0.18 | 4.97 | 96.4 | 10.67 |
-| `mean_dbh_in` | -0.07 | 1.31 | 99.4 | 3.67 |
-| `large_trees` | -0.73 | 5.49 | 98.5 | 14.26 |
-| `poor_condition_pct` | +0.19 | 11.27 | 97.1 | 23.16 |
-| `planetree_live` | -0.70 | 5.52 | 97.9 | 12.85 |
-| `manhattan_live` | -0.37 | 3.45 | 98.2 | 8.65 |
-| `oak_pct` | -0.02 | 4.59 | 97.9 | 10.68 |
+| `live_trees` | -0.522 | 1.721 | 96.88 | 3.859 |
+| `dead_and_stumps` | -0.183 | 4.969 | 96.37 | 10.671 |
+| `mean_dbh_in` | -0.074 | 1.311 | 99.38 | 3.666 |
+| `large_trees` | -0.728 | 5.489 | 98.50 | 14.262 |
+| `poor_condition_pct` | +0.193 | 11.273 | 97.12 | 23.159 |
+| `planetree_live` | -0.705 | 5.519 | 97.88 | 12.845 |
+| `manhattan_live` | -0.369 | 3.449 | 98.25 | 8.646 |
+| `oak_pct` | -0.017 | 4.588 | 97.88 | 10.675 |
 
 Second analysis on the held-out seasons (800 seasons, 32 of 32 checks met):
 
 | quantity | mean error, % | root mean square error, % | coverage, % | mean half-width, % |
 | --- | --- | --- | --- | --- |
-| `live_trees` | -0.11 | 1.47 | 97.5 | 3.44 |
-| `dead_and_stumps` | -0.01 | 4.68 | 95.6 | 9.84 |
-| `mean_dbh_in` | +0.04 | 1.27 | 99.2 | 3.37 |
-| `large_trees` | -0.24 | 5.37 | 98.1 | 13.34 |
-| `poor_condition_pct` | +0.15 | 10.56 | 95.9 | 20.73 |
-| `planetree_live` | +0.00 | 5.28 | 97.9 | 12.07 |
-| `manhattan_live` | +0.03 | 3.25 | 98.8 | 8.07 |
-| `oak_pct` | -0.15 | 4.33 | 97.2 | 9.78 |
+| `live_trees` | -0.106 | 1.466 | 97.50 | 3.440 |
+| `dead_and_stumps` | -0.006 | 4.684 | 95.63 | 9.836 |
+| `mean_dbh_in` | +0.035 | 1.274 | 99.25 | 3.366 |
+| `large_trees` | -0.240 | 5.370 | 98.12 | 13.337 |
+| `poor_condition_pct` | +0.150 | 10.556 | 95.87 | 20.731 |
+| `planetree_live` | +0.001 | 5.278 | 97.88 | 12.066 |
+| `manhattan_live` | +0.028 | 3.252 | 98.75 | 8.071 |
+| `oak_pct` | -0.149 | 4.326 | 97.25 | 9.776 |
 
 Reference on the calibration seasons (200 seasons, 32 of 32 checks met):
 
 | quantity | mean error, % | root mean square error, % | coverage, % | mean half-width, % |
 | --- | --- | --- | --- | --- |
-| `live_trees` | -0.48 | 1.61 | 97.0 | 3.99 |
-| `dead_and_stumps` | +0.01 | 4.68 | 98.0 | 10.57 |
-| `mean_dbh_in` | +0.19 | 1.46 | 99.5 | 3.74 |
-| `large_trees` | -0.18 | 6.24 | 97.0 | 14.52 |
-| `poor_condition_pct` | -0.34 | 11.25 | 96.0 | 22.39 |
-| `planetree_live` | -0.52 | 5.89 | 96.5 | 13.29 |
-| `manhattan_live` | -0.69 | 3.27 | 98.0 | 8.48 |
-| `oak_pct` | +0.21 | 5.01 | 96.5 | 10.77 |
+| `live_trees` | -0.482 | 1.615 | 97.00 | 3.992 |
+| `dead_and_stumps` | +0.007 | 4.677 | 98.00 | 10.570 |
+| `mean_dbh_in` | +0.190 | 1.457 | 99.50 | 3.739 |
+| `large_trees` | -0.181 | 6.237 | 97.00 | 14.517 |
+| `poor_condition_pct` | -0.340 | 11.250 | 96.00 | 22.389 |
+| `planetree_live` | -0.523 | 5.893 | 96.50 | 13.292 |
+| `manhattan_live` | -0.694 | 3.273 | 98.00 | 8.485 |
+| `oak_pct` | +0.206 | 5.008 | 96.50 | 10.772 |
 
 Second analysis on the calibration seasons (200 seasons, 32 of 32 checks met):
 
 | quantity | mean error, % | root mean square error, % | coverage, % | mean half-width, % |
 | --- | --- | --- | --- | --- |
-| `live_trees` | -0.07 | 1.46 | 97.5 | 3.50 |
-| `dead_and_stumps` | +0.21 | 4.56 | 98.0 | 9.81 |
-| `mean_dbh_in` | +0.20 | 1.38 | 99.0 | 3.35 |
-| `large_trees` | +0.03 | 5.77 | 96.5 | 13.29 |
-| `poor_condition_pct` | -0.32 | 10.98 | 94.0 | 20.76 |
-| `planetree_live` | -0.10 | 5.83 | 96.5 | 12.13 |
-| `manhattan_live` | -0.19 | 3.16 | 98.0 | 7.95 |
-| `oak_pct` | +0.21 | 4.80 | 95.0 | 9.88 |
+| `live_trees` | -0.075 | 1.463 | 97.50 | 3.498 |
+| `dead_and_stumps` | +0.212 | 4.557 | 98.00 | 9.809 |
+| `mean_dbh_in` | +0.205 | 1.375 | 99.00 | 3.355 |
+| `large_trees` | +0.029 | 5.773 | 96.50 | 13.294 |
+| `poor_condition_pct` | -0.320 | 10.978 | 94.00 | 20.759 |
+| `planetree_live` | -0.105 | 5.829 | 96.50 | 12.132 |
+| `manhattan_live` | -0.194 | 3.156 | 98.00 | 7.950 |
+| `oak_pct` | +0.206 | 4.798 | 95.00 | 9.881 |
 
 Controls on the held-out seasons:
 

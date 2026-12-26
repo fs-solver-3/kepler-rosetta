@@ -1,0 +1,82 @@
+schema_version = "1.4"
+
+artifacts = ["/app/METHODS.md", "/app/forecast.json"]
+
+[task]
+name = "afterquery/barge-fleet-shift"
+description = "Forecast the long-run weekly loads of six dredging sites with other numbers of barges from a log of one fleet size per site."
+authors = [{ name = "Phillip Nixon", email = "phil.nixon010107@gmail.com" }]
+keywords = ["closed queueing network", "fleet sizing", "state-dependent service times", "discrete-event simulation", "dredging logistics"]
+
+[metadata]
+author_name = "Phillip Nixon"
+author_email = "phil.nixon010107@gmail.com"
+author_organization = "Independent Researcher"
+author_profile = "https://www.linkedin.com/in/Phillip-Nixon"
+conflicts_of_interest = "None"
+domain = "math-and-scientific-ml"
+field = "operations-research"
+subfield = "Queueing models of cyclic transport fleets"
+category = "Science"
+subcategory = "Operations Research & Optimization"
+tags = ["closed queueing network", "fleet sizing", "state-dependent service times", "discrete-event simulation", "dredging logistics"]
+expert_time_estimate_hours = 5
+relevant_experience = """
+My background is in fitting models to historical records and testing whether they still hold when conditions change. As an actuarial analyst I built and calibrated a probability-of-default credit risk model in Python and SQL, fitted its parameters to historical records and validated it with ROC-AUC and KS statistics. I ran stress tests and scenario analysis on reserve estimates, where one decision has to hold under every specified scenario rather than on average, and I built automated data-validation workflows that flag broken or drifting input feeds. I hold a BSc in Actuarial Science (Mount Kenya University, 2025) and am an MSc Financial Engineering student at WorldQuant University. I have not worked in dredging. What this operations-research problem shares with my work is the step from a calibrated model to a scenario outside its data: trip and pause times are estimated from one operating state of a closed queue, the fit to today's output says little about another fleet size, and the inputs have to be projected together with the state of the system because they change with it.
+"""
+difficulty_explanation = """
+All records are synthetic. They come from a simulator of six dredging sites written for this task; the operation and the planning question are real, and the sizes of the two dependences described here are assumptions. Fleet planners and estimators of dredging contractors do this work.
+
+The log shows each site with one number of barges, and the question is about others. The usual approach is a closed queue with trip and pause times taken from the log. It reproduces today's weekly output within 0.2 % at every site, so nothing in that check warns the analyst. Its forecasts are wrong by up to 25 %, because two of its inputs belong to the present state of the site.
+
+First, a barge's trip becomes longer after its recent trips have met long waits. At the three crowded sites this adds 56 to 88 minutes to the mean sailing time, by the reference's estimate, and most of it disappears with few barges. The analyst has to notice that sailing time moves with the weekly loading time, find that the wait before the same load explains little of it, and estimate the memory.
+
+Second, upkeep that the dredger crew can put off is done while no barge is there. With more barges those gaps vanish and all of it falls into the pauses. The forecast needs the pause of a dredger that never waits, and the log reaches only short runs of unbroken work, so the form of the extrapolation matters.
+
+Each dependence decides different cases, so finding one of them is not enough. Both leave traces in the log that an analyst can find by asking whether trip and pause times depend on how busy a site has been. Only site B really tests the second one; at the other two sites short of barges the upkeep is small.
+"""
+solution_explanation = """
+The reference (solution/solve.py) uses only the shipped files. It reconstructs loading time, pause, gap, wait and time away for each load. Time away is regressed on the running average of the barge's own waits, with a factor for wave height; one memory for all sites is chosen by the residual spread and comes out at 1/15 per trip. This gives the trip time a barge would have without waits. At sites whose dredger often has no barge, the pause between two barges is fitted as an ordinary part plus a share of an account that grows by a fixed amount per load and shrinks minute by minute in gaps. The fit uses least absolute deviations on a grid, and the account is kept only when the gain is clear, which happens at site B (ordinary pause 9.5 minutes, 10.5 minutes of upkeep per load, against a mean pause of 10.4). A dredger that never waits then pauses for the sum of the two.
+
+The closed loop of barges and dredger is simulated for every case with both dependences active, with the sea effect and the loading time at their log averages: 100 copies per case, settled for 2,000 loads and timed over 3,000.
+
+The insight is that a time measured in one operating state is an output of that state and not a property of the site. At the crowded sites the upkeep cannot be separated from the ordinary pause, so the forecasts with few barges come out 1 to 4 % low. That error is accepted and lies inside the limit.
+"""
+verification_explanation = """
+Ground truth. The records are synthetic, so the law behind them is known. The reference rates come from a simulation of that law with the ground and the sea effect at their averages over the log, which is the rate the task defines. Monte Carlo standard error is at most 0.022 % of the rate on each case. A second simulator that shares no simulation code agrees within 0.09 %. Ground and sea that keep varying around the same averages would change the rates by at most 0.60 %; the task says they are held.
+
+Checks. One test per case, eighteen in all, and all must pass. A forecast must be a positive finite number within 7.8 % of its reference rate.
+
+Limit. It was fixed before the shipped records were drawn, as the geometric middle of 0.046, the worst error of two correct methods on noise seeds 11 to 18, and 0.132, the smallest worst error of a wrong method there. It has not been moved.
+
+Errors below are the largest absolute relative error of the eighteen cases. On the shipped records the reference gives 0.039 and an independent method 0.051; that method has another response to waits, another release law, another loss and its own simulator, and shares no code with the reference. On ten further sets of records (noise seeds 51 to 60, never used before, seeds and rule written down first) both were run through the actual checks: the reference passed 10 of 10 with 0.028 to 0.046, the independent method 10 of 10 with 0.030 to 0.043.
+
+Wrong methods. The shortcut control, output as the smaller of fleet and dredger capacity, gives 0.254 on the shipped records and 0.248 to 0.260 on the ten sets. The near-copy control, the reference without the put-off upkeep, gives 0.250 and 0.245 to 0.256; it fails at site B only, on 3 cases. The usual simulated queue gives 0.254, and having the upkeep right but not the trips 0.243. In all, 31 wrong alternatives were run on the shipped records, among them quantiles, regressions and values borrowed between sites; the nearest gives 0.147. The perturbed control moves one reference forecast to 8.0 % above its rate, and only that test rejects it. One constant for all cases is within the limit on at most 7 of the 18.
+
+Facts a reviewer should know. A first design of the second dependence failed, because a high quantile of the pauses replaced it (0.050 to 0.117); it was redesigned once. After the results were known, four more curves for the pause were tried with the trip dependence right. Three fail (0.150 or more). A saturating curve in the number of loads since the last gap passes on the shipped records (0.057) and on 2 of 8 other noise seeds (0.026, 0.034; the others 0.129 to 0.500). It was ruled a simpler way of finding the dependence and not a wrong method, because it rests on pauses that lengthen over unbroken work. That ruling came after the result. Only site B really tests the second dependence. The six sites were selected from 100 screened parameter sets.
+"""
+allowed_hosts = []
+published_answer = false
+tier = "T1"
+data_source = "Synthetic. The trip log, sea states and cases come from a discrete-event simulator written for this task (authoring/provenance/generate.py, instance 305, noise seed 31). It simulates six dredging sites, each a closed loop of barges around one dredger, over 44 weeks. No measured data are used."
+research_question = "How many loads per week will each of six dredging sites complete in the long run if its number of barges changes, given that the times seen in the log belong to the present number of barges?"
+expert_result = "Long-run loads per week. Site A with 4, 5, 6 barges: 136.2, 165.7, 191.4. Site B with 7, 8, 9: 174.2, 174.1, 174.1. Site C with 2, 3, 4: 71.4, 104.6, 134.3. Site D with 2, 3, 4: 66.8, 98.6, 128.6. Site E with 7, 8, 9: 152.7, 157.1, 158.0. Site F with 9, 10, 11: 207.2, 217.4, 221.7. Monte Carlo standard error at most 0.022 % of each rate."
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

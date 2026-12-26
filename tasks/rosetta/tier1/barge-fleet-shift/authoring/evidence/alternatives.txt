@@ -1,0 +1,55 @@
+reference parameters in this script: worst error 0.039
+
+usual model
+  usual model: mean trip, mean pause               fails  worst 0.254  outside 12 of 18  at sites ABCD
+  pause of loads whose barge was waiting           fails  worst 0.243  outside 12 of 18  at sites ABCD
+  trip against the wait before the same load       fails  worst 0.216  outside 12 of 18  at sites ABCD
+  trip by last wait, pause by queue length         fails  worst 0.235  outside 12 of 18  at sites ABCD
+
+one dependence missed
+  trip dependence only                             fails  worst 0.249  outside  3 of 18  at sites B
+  put-off work only                                fails  worst 0.243  outside  9 of 18  at sites ACD
+
+hand rules
+  fastest tenth of trips                           fails  worst 0.255  outside  8 of 18  at sites ABDF
+  pause of the crowded sites everywhere            fails  worst 0.243  outside 14 of 18  at sites ABCDE
+  both of these                                    fails  worst 0.238  outside  9 of 18  at sites ABDE
+  fastest tenth of trips, output x 0.83            fails  worst 0.292  outside 15 of 18  at sites ACDEF
+  usual model, output x 0.83                       fails  worst 0.371  outside 15 of 18  at sites ACDEF
+  fastest tenth where crowded, else usual x 0.83   fails  worst 0.148  outside 10 of 18  at sites ADEF
+  fastest tenth where crowded, else usual x 0.90   fails  worst 0.147  outside  7 of 18  at sites ABD
+  today's loads per barge times barges             fails  worst 0.745  outside 18 of 18  at sites ABCDEF
+
+one number for the pause, trip dependence right
+  mean pause of the crowded sites                  fails  worst 0.234  outside  4 of 18  at sites BE
+  largest mean pause of the crowded sites          fails  worst 0.188  outside  3 of 18  at sites B
+  own pause x ratio of the two groups              fails  worst 0.257  outside  3 of 18  at sites B
+  75.0% quantile of the pauses                     fails  worst 0.184  outside  3 of 18  at sites B
+  80.0% quantile of the pauses                     fails  worst 0.184  outside  3 of 18  at sites B
+  85.0% quantile of the pauses                     fails  worst 0.161  outside  9 of 18  at sites BEF
+  90.0% quantile of the pauses                     fails  worst 0.160  outside  9 of 18  at sites BEF
+  95.0% quantile of the pauses                     fails  worst 0.268  outside  6 of 18  at sites EF
+  97.5% quantile of the pauses                     fails  worst 0.342  outside  6 of 18  at sites EF
+  99.0% quantile of the pauses                     fails  worst 0.446  outside  6 of 18  at sites EF
+  regression on the last 1 gaps, at none           fails  worst 0.229  outside  3 of 18  at sites B
+  regression on the last 3 gaps, at none           fails  worst 0.215  outside  3 of 18  at sites B
+  regression on the last 8 gaps, at none           fails  worst 0.239  outside  3 of 18  at sites B
+  regression on the last 16 gaps, at none          fails  worst 0.236  outside  3 of 18  at sites B
+  regression on the sum of 3 gaps, at none         fails  worst 0.215  outside  3 of 18  at sites B
+  regression on the sum of 8 gaps, at none         fails  worst 0.219  outside  3 of 18  at sites B
+  regression on the sum of 16 gaps, at none        fails  worst 0.206  outside  3 of 18  at sites B
+
+pause after unbroken work, trip dependence right
+  mean pause after 2 loads without a gap           fails  worst 0.184  outside  3 of 18  at sites B
+  mean pause after 3 loads without a gap           fails  worst 0.167  outside  3 of 18  at sites B
+  mean pause after 5 loads without a gap           fails  worst 0.167  outside  3 of 18  at sites B
+  mean pause after 8 loads without a gap           fails  worst 0.167  outside  3 of 18  at sites B
+  mean pause of the 5 % with least gap time        fails  worst 0.229  outside  3 of 18  at sites B
+
+pause curve with a fitted memory, trip dependence right (added after the other results were known)
+  line in smoothed gap time                        fails  worst 0.215  outside  3 of 18  at sites B
+  curve in smoothed gap time                       fails  worst 0.150  outside  3 of 18  at sites B
+  line in smoothed share of gap time               fails  worst 0.181  outside  3 of 18  at sites B
+  saturating curve in loads since the last gap     within the limit  worst 0.057  outside  0 of 18  at sites -
+
+first four groups: 31 rows, smallest worst error 0.147; 0 within the limit

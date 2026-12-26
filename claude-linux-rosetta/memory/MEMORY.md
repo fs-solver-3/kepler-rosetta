@@ -5,3 +5,4 @@
 - [No Claude attribution in commits](no-claude-attribution-in-commits.md) — user asked to remove the Claude co-author line; leave it off commits here
 - [GitHub repo](rosetta-github-repo.md) — workspace root is a normal git repo tracking fs-solver-3/kepler-rosetta (private); push with plain git from the root
 - [Live reference verification](rosetta-live-reference-verification.md) — platform runs oracle x3, nop x3, then 4 controls one by one at 1.7x local time; keep the stage near 1.5 h; verifier CPUs at most 4
+- [Passing pattern: barge-fleet-shift](rosetta-passing-pattern-barge-fleet-shift.md) — first bundle to pass every automated live stage incl. both probes; mirror low 0 of 3, high 1 of 3; the gate is one unobserved saturation level, the regression-identifiable mechanism was found in minutes

@@ -1,9 +1,13 @@
 """Turn the run summaries in runs/ into the tables quoted in README.md.
 
 Usage: python3 summarise.py > summary.md
+
+The full tables repeat the figures of the run files digit for digit (coverage as a
+percentage). Where a figure is shortened, it is rounded half up on its decimal text.
 """
 import os
 import re
+from decimal import ROUND_HALF_UP, Decimal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 Q = ["live_trees", "dead_and_stumps", "mean_dbh_in", "large_trees", "poor_condition_pct", "planetree_live", "manhattan_live", "oak_pct"]
@@ -17,7 +21,7 @@ def read(label, set_name):
     for line in open(path, encoding="utf-8"):
         parts = line.split()
         if parts and parts[0] in Q:
-            rows[parts[0]] = [float(x) for x in parts[1:5]]
+            rows[parts[0]] = [Decimal(x) for x in parts[1:5]]
             failed += [f"{parts[0]}_{k}" for k in parts[5:]]
     m = re.search(r"seasons (\d+), without a valid file (\d+)", open(path, encoding="utf-8").read())
     return rows, failed, int(m.group(1)), int(m.group(2))
@@ -32,8 +36,12 @@ def full_table(label, set_name, title):
            "| quantity | mean error, % | root mean square error, % | coverage, % | mean half-width, % |", "| --- | --- | --- | --- | --- |"]
     for q in Q:
         r = rows[q]
-        out.append(f"| `{q}` | {r[0]:+.2f} | {r[1]:.2f} | {100 * r[2]:.1f} | {r[3]:.2f} |")
+        out.append(f"| `{q}` | {r[0]:+} | {r[1]} | {(100 * r[2]).normalize():.2f} | {r[3]} |")
     return "\n".join(out) + "\n"
+
+
+def rounded(value, places):
+    return value.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
 
 
 def short(kind):
@@ -53,7 +61,7 @@ def one_line(label, set_name, name):
             if f.endswith(k):
                 grouped.setdefault(k[1:].replace("_", " "), []).append(f[: -len(k)])
     detail = "; ".join(f"{k}: {', '.join(v)}" for k, v in grouped.items()) or "none"
-    return (f"| {name} | {len(failed)} | `{worst_bias}` {rows[worst_bias][0]:+.1f}% mean error, lowest coverage {100 * rows[low_cov][2]:.0f}% (`{low_cov}`) | {detail} |")
+    return (f"| {name} | {len(failed)} | `{worst_bias}` {rounded(rows[worst_bias][0], 1):+}% mean error, lowest coverage {rounded(100 * rows[low_cov][2], 0)}% (`{low_cov}`) | {detail} |")
 
 
 print(full_table("reference", "held_out", "Reference on the held-out seasons"))

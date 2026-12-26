@@ -1,0 +1,20 @@
+[
+ "test_outputs.py::test_site_a_with_4_barges",
+ "test_outputs.py::test_site_a_with_5_barges",
+ "test_outputs.py::test_site_a_with_6_barges",
+ "test_outputs.py::test_site_b_with_7_barges",
+ "test_outputs.py::test_site_b_with_8_barges",
+ "test_outputs.py::test_site_b_with_9_barges",
+ "test_outputs.py::test_site_c_with_2_barges",
+ "test_outputs.py::test_site_c_with_3_barges",
+ "test_outputs.py::test_site_c_with_4_barges",
+ "test_outputs.py::test_site_d_with_2_barges",
+ "test_outputs.py::test_site_d_with_3_barges",
+ "test_outputs.py::test_site_d_with_4_barges",
+ "test_outputs.py::test_site_e_with_7_barges",
+ "test_outputs.py::test_site_e_with_8_barges",
+ "test_outputs.py::test_site_e_with_9_barges",
+ "test_outputs.py::test_site_f_with_9_barges",
+ "test_outputs.py::test_site_f_with_10_barges",
+ "test_outputs.py::test_site_f_with_11_barges"
+]
